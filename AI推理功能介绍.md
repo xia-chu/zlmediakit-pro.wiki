@@ -13,6 +13,10 @@
 ## 目标跟踪
 ![Kapture 2025-11-03 at 21 45 43](https://github.com/user-attachments/assets/27fa40f0-453c-4de0-854d-20d888056b0e)
 
+## ocr识别
+<img width="500" height="250" alt="image" src="https://github.com/user-attachments/assets/177220f7-8ec4-4962-a622-3221575f1005" />
+
+
 ## 支持的python api:
 以下绘制接口都支持cuda加速，直接显存操作
 ```python
