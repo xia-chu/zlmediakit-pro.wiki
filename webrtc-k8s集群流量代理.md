@@ -11,6 +11,9 @@
 zlmediakit-pro支持pod间流量互相代理，如果发现流量不是发给本实例，则可以转发流量到其他实例：
 <img width="500" height="200" alt="image" src="https://github.com/user-attachments/assets/41030fb9-6303-4768-a6aa-4f035390972d" />
 
+<img width="500" height="60" alt="image" src="https://github.com/user-attachments/assets/89aa88a3-30d1-419d-8bc5-f78957edf056" />
+
+
 ## 相关配置文件
 ```ini
 [rtc_proxy]
