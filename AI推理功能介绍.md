@@ -14,6 +14,7 @@
 ![Kapture 2025-11-03 at 21 45 43](https://github.com/user-attachments/assets/27fa40f0-453c-4de0-854d-20d888056b0e)
 
 ## 支持的python api:
+以下绘制接口都支持cuda加速，直接显存操作
 ```python
 # 绘制半透明多边形填充区域
 py_loader.plugin_loader.fillPoly(context, 0x8FFFFFFF, star_points)
