@@ -3,4 +3,4 @@
 - [S3云存储功能](https://github.com/xia-chu/zlmediakit-pro/wiki/S3%E4%BA%91%E5%AD%98%E5%82%A8%E5%8A%9F%E8%83%BD)
 - [IPTV相关功能](https://github.com/xia-chu/zlmediakit-pro/wiki/IPTV%E7%9B%B8%E5%85%B3%E5%8A%9F%E8%83%BD)
 - [webrtc-k8s集群流量代理](https://github.com/xia-chu/zlmediakit-pro/wiki/webrtc-k8s%E9%9B%86%E7%BE%A4%E6%B5%81%E9%87%8F%E4%BB%A3%E7%90%86)
-- [AI推流功能](https://github.com/xia-chu/zlmediakit-pro/wiki/AI%E6%8E%A8%E7%90%86%E5%8A%9F%E8%83%BD%E4%BB%8B%E7%BB%8D)
+- [AI推理功能](https://github.com/xia-chu/zlmediakit-pro/wiki/AI%E6%8E%A8%E7%90%86%E5%8A%9F%E8%83%BD%E4%BB%8B%E7%BB%8D)
