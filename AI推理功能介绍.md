@@ -11,7 +11,7 @@
 ![Kapture 2025-11-03 at 21 34 35](https://github.com/user-attachments/assets/c90197ba-32e9-46be-b6b8-c3ef0cfb2f12)
 
 ## 目标跟踪
-![Kapture 2025-11-03 at 21 45 43](https://github.com/user-attachments/assets/27fa40f0-453c-4de0-854d-20d888056b0e)
+![Kapture 2025-11-05 at 19 22 17](https://github.com/user-attachments/assets/51b76a97-0c16-4b43-8489-43b4a019fd83)
 
 ## ocr识别
 <img width="500" height="250" alt="image" src="https://github.com/user-attachments/assets/177220f7-8ec4-4962-a622-3221575f1005" />
