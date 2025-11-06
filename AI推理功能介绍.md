@@ -15,6 +15,9 @@
 ## ocr识别
 <img width="500" height="250" alt="image" src="https://github.com/user-attachments/assets/177220f7-8ec4-4962-a622-3221575f1005" />
 
+## 极低延时
+![Kapture 2025-11-06 at 10 47 43](https://github.com/user-attachments/assets/1cb2d400-91bf-448e-a3e0-9beb0c1c2a33)
+
 
 ## 支持的python api:
 以下绘制接口都支持cuda加速，直接显存操作
