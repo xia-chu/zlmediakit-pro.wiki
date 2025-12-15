@@ -49,4 +49,5 @@ py_loader.plugin_loader.send_sei(context, "sei data from python plugin sei data 
 
 ## 详细文档
 - [Windows ai推理](https://github.com/xia-chu/zlmediakit-pro/wiki/Windows-onnx-ai%E6%8E%A8%E7%90%86)
+- [http接口文档](https://github.com/xia-chu/zlmediakit-pro/wiki/AI%E6%8E%A8%E7%90%86http%E6%8E%A5%E5%8F%A3%E6%96%87%E6%A1%A3)
 
