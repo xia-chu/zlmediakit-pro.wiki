@@ -2,7 +2,6 @@
 
 兼容开源版本所有接口，开源已有接口详情请参考：[wiki](https://github.com/zlmediakit/ZLMediaKit/wiki/MediaServer%E6%94%AF%E6%8C%81%E7%9A%84HTTP-API)；后续专业版新增接口都遵循开源接口一致之规范，接口都支持POST、GET方式，传参支持url参数、body(muilt form/json)、header方式；接口返回body采用json格式。
 
-
 # 二、http接口列表
 
 ## 2.1 开启、删除、修改实时流转码、推理任务
@@ -246,7 +245,7 @@
             "infer_drop_fps": 0.0,   // 已废弃
             "encode_drop_fps": 0.0   // 已废弃
         },
-        "gpu": [
+        "gpu": [ // 不同gpu, 数据结构不一样
             {
                 "dev_id": 0, // 显卡id
                 "vpu_util": [
