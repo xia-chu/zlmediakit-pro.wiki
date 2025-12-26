@@ -1,11 +1,14 @@
-# 一、http接口列表
+# 一、前言
 
 兼容开源版本所有接口，开源已有接口详情请参考：[wiki](https://github.com/zlmediakit/ZLMediaKit/wiki/MediaServer%E6%94%AF%E6%8C%81%E7%9A%84HTTP-API)；后续专业版新增接口都遵循开源接口一致之规范，接口都支持POST、GET方式，传参支持url参数、body(muilt form/json)、header方式；接口返回body采用json格式。
 
-## 1.1 开启、删除、修改实时流转码、推理任务
 
-* 请求地址：`/index/api/setupTranscode`
-* 说明：该接口支持所有protocol转协议相关参数，转协议参数如果不指定则采用配置文件protocol域下同名配置参数；转码相关参数支持所有transcode相关参数，如果不指定则采用配置文件transcode域下同名配置参数。
+# 二、http接口列表
+
+## 2.1 开启、删除、修改实时流转码、推理任务
+
+* 请求地址：`/index/api/setupTranscode` 或 `/index/api/setupTranscode2`
+* 说明：该接口支持所有protocol转协议相关参数，转协议参数如果不指定则采用配置文件protocol域下同名配置参数；转码相关参数支持所有transcode相关参数，如果不指定则采用配置文件transcode域下同名配置参数。setupTranscode2接口与setupTranscode接口功能一致，但是会先做资源是否足够的判断，如果资源不足，则会返回失败。
 * 请求参数：
 
 |  基础参数  |  参数类型  |                                       释意                                       | 是否必选 |
@@ -79,6 +82,21 @@
 |        `yaml`        | `string` |                     模型类别labels配置文件，建议不传(使用配置文件)                     |    N    |
 |       `labels`       | `string` | 模型类别映射表，范例:`labels=0:person,1:bicycle,2:car`, 该字段之外的类型将被算法忽略 |    N    |
 |   `python_plugin`   | `string` |                                      python脚本名                                      |    N    |
+|    `infer_retry`    |  `int`  |                                推理失败重试次数，默认0                                |    N    |
+
+| python ai推理插件相关参数 |  参数类型  |              释意              | 是否必选 |
+| :-----------------------: | :--------: | :-----------------------------: | :------: |
+|       `mqtt_user`       | `string` |      mqtt推送客户端用户名      |    N    |
+|     `mqtt_password`     | `string` |     mqtt推送客户端用户密码     |    N    |
+|      `mqtt_client`      | `string` |        mqtt推送客户端id        |    N    |
+|       `mqtt_host`       | `string` |         mqtt服务器地址         |    N    |
+|       `mqtt_port`       |  `int`  |        mqtt服务器端口号        |    N    |
+|  `mqtt_publish_topic`  | `string` |        mqtt消息发送topic        |    N    |
+| `mqtt_publish_interval` |  `int`  |   mqtt消息发送间隔(单位毫秒)   |    N    |
+|       `draw_snap`       |  `bool`  |  是否在截图上画框, 取值范围0/1  |    N    |
+|     `draw_snap_txt`     |  `bool`  | 是否在截图上画文字, 取值范围0/1 |    N    |
+|     `record_back_ms`     |  `int`  | 回溯录制时长 |    N    |
+|     `record_forward_ms`  |  `int`  | 后向录制时长 |    N    |
 
 | 其他参数 | 参数类型 |                   释意                   | 是否必选 |
 | :------: | :------: | :---------------------------------------: | :------: |
@@ -94,10 +112,10 @@
   ```
 * 推荐参数搭配：
 
-  - 实时预览模式：interval_ms=0 + plugin_realtime=1 + plugin_instances=2
-  - 低频抽检模式：interval_ms !=0 + plugin_realtime=0 + plugin_instances=1
+  - 实时预览模式：interval_ms=0 + plugin_realtime=1 + plugin_instances=2 + paint=1
+  - 低频抽检模式：interval_ms !=0 + plugin_realtime=0 + plugin_instances=1 + paint=0
 
-## 1.2 创建视频推理任务
+## 2.2 创建视频推理任务
 
 * 请求地址：`/index/api/processVideo`
 * 说明：输入一个文件url(本地或网络路径)、ai推理后再输出到另外一个文件url(本地或网络路径)
@@ -123,7 +141,7 @@
   }
   ```
 
-## 1.3 创建图片推理任务
+## 2.3 创建图片推理任务
 
 * 请求地址：`/index/api/processImage`
 * 说明：post上传一张图片(jpg/png/bmp/webp等)，然后对图片ai推理
@@ -149,7 +167,7 @@
   }
   ```
 
-## 1.4 下载模型
+## 2.4 下载模型
 
 * 请求地址：`/index/api/downloadModel`
 * 说明：下载模型到models目录下
@@ -169,7 +187,7 @@
   }
   ```
 
-## 1.5 转换onnx模型
+## 2.5 转换onnx模型
 
 * 请求地址：`/index/api/transModel`
 * 说明：转换onnx模型为本地模型格式，**目前算能平台由于技术原因能未实现**
@@ -191,7 +209,7 @@
   }
   ```
 
-## 1.6 获取负载信息
+## 2.6 获取负载信息
 
 * 请求地址：`/index/api/host-stats`
 * 说明：获取性能统计信息
@@ -222,12 +240,13 @@
         },
         "total_fps": {
             "infer_fps": 22.219054281196023, // ai推理总帧率
+            "infer_cost": 44.87234042553192,  // 单帧推理总耗时
             "decode_fps": 22.219054281196023, // 解码成功总帧率
             "decode_drop_fps": 0.0,  // 解码过载丢帧总帧率
             "infer_drop_fps": 0.0,   // 已废弃
             "encode_drop_fps": 0.0   // 已废弃
         },
-        "gpu": [ // 不同平台的信息不同，下面为算能平台的gpu信息
+        "gpu": [
             {
                 "dev_id": 0, // 显卡id
                 "vpu_util": [
@@ -259,3 +278,220 @@
     }
   }
   ```
+
+## 2.7 获取ai推理任务列表
+
+* 请求地址：`/index/api/getInferTasks`
+* 说明：获取所有ai推理任务的详情
+* 请求参数：
+
+|    参数    |  参数类型  |           释意           | 是否必选 |
+| :--------: | :--------: | :-----------------------: | :------: |
+| `secret` | `string` | api操作密钥(配置文件配置) |    Y    |
+
+* 响应：
+
+```json
+{
+    "code": 0,
+    "data": [
+        {
+            "meta": {
+                "add": "1",
+                "app": "live",
+                "audio_bitrate": "32000",
+                "audio_channel": "1",
+                "audio_codec": "copy",
+                "audio_samplerate": "8000",
+                "confThresh": "0.25",
+                "const_transcode": "",
+                "decoder_h264": "h264_bm,h264_cuvid,h264_qsv,h264_videotoolbox,h264_nvmpi,h264_bm,libopenh264",
+                "decoder_h265": "hevc_bm,hevc_cuvid,hevc_qsv,hevc_videotoolbox,hevc_nvmpi,hevc_bm",
+                "decoder_list": "",
+                "decoder_threads": "4",
+                "demand": "0",
+                "draw_snap": "1",
+                "draw_snap_txt": "1",
+                "enable_ffmpeg_log": "0",
+                "enable_obb": "0",
+                "enable_sei": "1",
+                "enable_track": "1",
+                "encoder_h264": "h264_bm,h264_nvenc,h264_qsv,h264_videotoolbox,h264_nvmpi,h264_bm,libx264,libopenh264",
+                "encoder_h265": "hevc_bm,hevc_nvenc,hevc_qsv,hevc_videotoolbox,hevc_nvmpi,hevc_bm,libx265",
+                "encoder_threads": "4",
+                "filter": "",
+                "filter_threads": "4",
+                "font": "/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc",
+                "force": "0",
+                "gpu_index": "0",
+                "hw_decoder": "1",
+                "hw_encoder": "1",
+                "hwaccel": "",
+                "interval_ms": "0",
+                "labels": "",
+                "max_channel": "256",
+                "max_task_size": "25",
+                "model": "./models/yolov8s_int8_1b.bmodel",
+                "model_plugins": "",
+                "modify_audio_stamp": "0",
+                "mqtt_client": "ai",
+                "mqtt_host": "47.108.27.122",
+                "mqtt_password": "test",
+                "mqtt_port": "5088",
+                "mqtt_publish_interval": "3000",
+                "mqtt_publish_topic": "publish_topic",
+                "mqtt_user": "test",
+                "name": "null",
+                "nmsThresh": "0.45",
+                "paint": "1",
+                "paint_txt": "1",
+                "percent": "100",
+                "plugin": "yolov8_trt",
+                "pluginDir": "./plugin",
+                "plugin_instances": "2",
+                "plugin_realtime": "1",
+                "plugin_threads": "8",
+                "python_plugin": "py_plugin",
+                "python_plugins": "py_plugin",
+                "stream": "test",
+                "suffix": "",
+                "vhost": "__defaultVhost__",
+                "video_bitrate": "2000000",
+                "video_codec": "H264",
+                "video_decoder_opt": "extra_frame_buffer_num=12",
+                "video_encoder_opt": "",
+                "yaml": "./coco.yaml"
+            },
+            "fps": {
+                "infer_fps": 23.25581395348837,
+                "infer_cost": 44.87234042553192,  // 单帧推理总耗时
+                "decode_fps": 23.25581395348837,
+                "decode_drop_fps": 0.0,
+                "infer_drop_fps": 0.0,
+                "encode_drop_fps": 0.0
+            },
+            "queue_size": 46, // 解码列队缓存帧数
+            "key": "__defaultVhost__/live/test1" // 任务id
+        }
+    ]
+}
+```
+
+## 2.8 清空ai推理任务解码列队
+
+* 请求地址：`/index/api/clearTaskQueue`
+* 说明：清空ai推理任务解码列队
+* 请求参数：
+
+|    参数    |  参数类型  |           释意           | 是否必选 |
+| :--------: | :--------: | :-----------------------: | :------: |
+| `secret` | `string` | api操作密钥(配置文件配置) |    Y    |
+| `key` | `string` | getInferTasks接口返回的任务key, 该参数仅支持Query方式传参 |    Y    |
+
+* 响应：
+
+```json
+{
+    "code": 0,
+    "data": {
+        "queue_size": 8 // 被清空丢弃的帧数
+    }
+}
+```
+
+# 三、mqtt(protobuf)消息推送
+
+## 3.1 protobuf消息体定义：
+
+```c++
+syntax = "proto3";
+
+message AiMultiMessage {
+  uint32 version = 1; // 版本号
+  uint32 type = 2;  // 消息类型
+  uint64 timeStamp = 3; // 消息时间戳，一般为该帧时间戳(毫秒)
+  map<string, string> extra = 4; // 附加信息，一般为任务元信息
+  repeated AiMessage message = 5; // ai消息列表，一个任务支持多个模型串联，一个AiMessage对象对应一个模型的所有推理结果
+}
+
+message AiMessage {
+  string model = 1; // 该模型标识，一般为模型文件路径
+  map<string, string> extra = 2; // 该模型相关元信息，一般为空
+  repeated AiTargetInfo aiTargetInfo = 3; // 该模型推理后的模板信息结果
+};
+
+message AiTargetInfo {
+  uint32 id = 1;   // 目标跟踪id
+  uint32 targetType = 2; // 目标类型
+  uint32 topLeftX = 3;  // 目标左上角X轴，单位像素点
+  uint32 topLeftY = 4;  // 目标左上角Y轴，单位像素点
+  uint32 width = 5;    // 目标框宽度，单位像素点
+  uint32 height = 6;   // 目标框高度，单位像素点
+  float conf = 7;      // 置信度
+  map<string, string> extra = 8;  // 目标原信息，目前支持text、value、obb_angle、color、fontScale
+};
+
+```
+
+## 3.2 目标识别消息样例
+
+```json
+version: 0 // 版本号
+type: 0  // 目标识别结果
+timeStamp: 3042
+extra {
+  key: "..." // 任务相关元信息
+  value: "..."
+}
+message {
+  model: "./models/yolov8s_int8_1b.bmodel"
+  aiTargetInfo {
+    id: 3
+    topLeftX: 291
+    topLeftY: 444
+    width: 96
+    height: 281
+    conf: 0.819824219
+    extra {
+      key: "value"
+      value: ""
+    }
+    extra {
+      key: "text"
+      value: "人类(3) 0.820"
+    }
+    extra {
+      key: "obb_angle"
+      value: "0.0"
+    }
+    extra {
+      key: "fontScale"
+      value: "1.0"
+    }
+    extra {
+      key: "color"
+      value: "6454782"
+    }
+  }
+  
+  aiTargetInfo {
+    // ... 其他目标
+  }
+}
+```
+
+## 3.3 推理失败消息样例
+
+```json
+version: 0 // 版本号
+type: 1  // 推理失败
+timeStamp: 5167 // 该帧时间戳
+extra {
+  key: "err" // 推理失败原因key
+  value: "test error" // 推理失败原因
+}
+extra {
+  key: "..." // 其他任务相关元信息
+  value: "..."
+}
+```
