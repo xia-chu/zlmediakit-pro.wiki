@@ -403,7 +403,7 @@
 
 ## 3.1 protobuf消息体定义：
 
-```c++
+```protobuf
 syntax = "proto3";
 
 message AiMultiMessage {
@@ -435,7 +435,7 @@ message AiTargetInfo {
 
 ## 3.2 目标识别消息样例
 
-```json
+```c++
 version: 0 // 版本号
 type: 0  // 目标识别结果
 timeStamp: 3042
@@ -482,7 +482,7 @@ message {
 
 ## 3.3 推理失败消息样例
 
-```json
+```c++
 version: 0 // 版本号
 type: 1  // 推理失败
 timeStamp: 5167 // 该帧时间戳
