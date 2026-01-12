@@ -45,25 +45,32 @@ python3.9 -m pip install psutil uvloop fastapi
 unzip Linux_trt118_feature_all_xxxx.zip
 tar -xvzf release.tar.gz
 # 解压后的文件
-ls -hl Release
+cd Release
+ls -hl ./
 ```
-
-# 四、执行进程
+# 四、转换模型
 ```bash
-./MediaServer -c conf/ai/config_trt.ini
+./onnx2plan  ./models/yolov8s.onnx ./models/yolov8s.plan 640 640
 ```
 
-# 五、配置文件说明
+# 五、修改配置文件
+- 打开配置文件
+```bash
+vi ./conf/ai/config_trt.ini
+```
+- 修改配置文件
 ```ini
 [transcode]
 audio_bitrate=32000
 audio_channel=1
+# 音频不转码
 audio_codec=copy
 audio_samplerate=8000
 const_transcode=
 decoder_h264=h264_cuvid,h264_qsv,h264_videotoolbox,h264_nvmpi,h264_bm,libopenh264
 decoder_h265=hevc_cuvid,hevc_qsv,hevc_videotoolbox,hevc_nvmpi,hevc_bm
 decoder_threads=4
+# 一直转码和ai推理(哪怕无人观看)
 demand=1
 enable_ffmpeg_log=0
 encoder_h264=h264_nvenc,h264_qsv,h264_videotoolbox,h264_nvmpi,h264_bm,libx264,libopenh264
@@ -74,33 +81,44 @@ filter_threads=4
 force=0
 hw_decoder=1
 hw_encoder=1
-# 全cuda硬件转码
+# 全cuda硬件转码，不经过内存处理
 hwaccel=cuda
 max_channel=256
 modify_audio_stamp=1
 percent=100
+# 开启转码，转码流id不加后缀
 suffix=null
 video_bitrate=4000000
 video_codec=H264
 video_decoder_opt=
+# 不格外设置编码器参数
 video_encoder_opt=
-;video_encoder_opt=zerolatency=1,preset=ultrafast,profile=main,tune=zerolatency,nal-hrd=vbr
 
 # 异步编解码最大缓存帧数，减小用于降低延时
 max_task_size=30
 
+# 绘制目标框
 paint=1
+# 绘制目标labels
 paint_txt=1
+
 # 中文字体文件
 font=/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc
+# 置信度阈值
 confThresh=0.25
+# nms阈值
 nmsThresh=0.45
 # 模型文件
 model=./models/yolov8s.plan
+# 请固定为yolov8_trt
 plugin=yolov8_trt
+# 动态加载插件路径，这里无用
 pluginDir=./plugin
 
+# 启动目标跟踪
 enable_track=1
+
+# 非obb模型
 enable_obb=0
 
 # 插件运行共享线程池,0时采用和cpu线程数一致
@@ -113,9 +131,21 @@ plugin_realtime=0
 # 抽帧间隔，默认全部都过检
 interval_ms=0
 
+# python插件名
 python_plugin=py_plugin
+# python插件预热白名单
 python_plugins=py_plugin
 ```
+
+# 六、测试体验
+- 启动进程
+```bash
+./MediaServer -c conf/ai/config_trt.ini
+```
+
+- webrtc推流拉流播放体验
+
+
 
 
 
