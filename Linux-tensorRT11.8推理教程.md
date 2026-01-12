@@ -104,6 +104,8 @@ paint_txt=1
 
 # 中文字体文件
 font=/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc
+# 指定目标labels说明文件
+yaml=./coco.yaml
 # 置信度阈值
 confThresh=0.25
 # nms阈值
