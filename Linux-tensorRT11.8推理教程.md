@@ -34,7 +34,7 @@ apt update && apt install -y libeigen3-dev libssl-dev python3.9 libpython3.9-dev
 python3.9 -m pip install psutil uvloop fastapi
 ```
 
-# 三、下载zlm-pro trt118包：
+# 三、下载zlm-pro trt118包
 
 - 点击[下载链接](https://github.com/xia-chu/zlmediakit-pro/issues/3), 找到`Linux trt118`字样的包，并下载(注意必须先登录github)：
 <img width="1000" alt="image" src="https://github.com/user-attachments/assets/e96fb48c-4800-493c-bb1a-60f69d1594aa" />
