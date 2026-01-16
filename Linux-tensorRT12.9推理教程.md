@@ -41,7 +41,8 @@ python3.12 -m pip install psutil uvloop fastapi
 # 三、下载zlm-pro trt129包
 
 - 点击[下载链接](https://github.com/xia-chu/zlmediakit-pro/issues/3), 找到`Linux trt129`字样的包，并下载(注意必须先登录github)：
-<img width="1000" alt="image" src="https://github.com/user-attachments/assets/e96fb48c-4800-493c-bb1a-60f69d1594aa" />
+<img width="1000" alt="image" src="https://github.com/user-attachments/assets/a76aa58a-f112-469e-bced-7af231473303" />
+
 
 - 上传至服务器并在docker内解压:
 ```bash
