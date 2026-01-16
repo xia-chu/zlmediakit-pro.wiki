@@ -30,11 +30,13 @@ docker run -it --env NVIDIA_VISIBLE_DEVICES=all --env NVIDIA_DRIVER_CAPABILITIES
 
 # 二、docker内安装依赖
 ```bash
+# 删除docker中无效的源
+rm -f /etc/apt/sources.list.d/nv-tensorrt-local-ubuntu2404-10.11.0-cuda-12.9.list
 apt update && apt install -y libeigen3-dev libssl-dev python3.12 libpython3.12-dev python3-pip python3.12-distutils fonts-noto-cjk
 python3.12 -m pip install psutil uvloop fastapi
 ```
 
-# 三、下载zlm-pro trt118包
+# 三、下载zlm-pro trt129包
 
 - 点击[下载链接](https://github.com/xia-chu/zlmediakit-pro/issues/3), 找到`Linux trt118`字样的包，并下载(注意必须先登录github)：
 <img width="1000" alt="image" src="https://github.com/user-attachments/assets/e96fb48c-4800-493c-bb1a-60f69d1594aa" />
@@ -42,7 +44,7 @@ python3.12 -m pip install psutil uvloop fastapi
 - 上传至服务器并在docker内解压:
 ```bash
 # 替换为真实的包名
-unzip Linux_trt118_feature_all_xxxx.zip
+unzip Linux_trt129_feature_all_xxxx.zip
 tar -xvzf release.tar.gz
 # 解压后的文件
 cd Release
