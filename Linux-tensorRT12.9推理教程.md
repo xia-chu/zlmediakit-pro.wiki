@@ -25,7 +25,7 @@ docker pull zlmediakit/cuda_dev:12.9
 ```bash
 docker run -it --env NVIDIA_VISIBLE_DEVICES=all --env NVIDIA_DRIVER_CAPABILITIES=all \
     --runtime=nvidia --user=root --cap-add=SYS_PTRACE --security-opt seccomp=unconfined \
-    --net=host --name=trt118 -w /root -v /root:/root zlmediakit/cuda_dev:12.9 bash
+    --net=host --name=trt129 -w /root -v /root:/root zlmediakit/cuda_dev:12.9 bash
 ```
 
 # 二、docker内安装依赖
