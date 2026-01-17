@@ -7,3 +7,4 @@
 - [IPTV相关功能](https://github.com/xia-chu/zlmediakit-pro/wiki/IPTV%E7%9B%B8%E5%85%B3%E5%8A%9F%E8%83%BD)
 - [webrtc-k8s集群流量代理](https://github.com/xia-chu/zlmediakit-pro/wiki/webrtc-k8s%E9%9B%86%E7%BE%A4%E6%B5%81%E9%87%8F%E4%BB%A3%E7%90%86)
 - [AI推理功能](https://github.com/xia-chu/zlmediakit-pro/wiki/AI%E6%8E%A8%E7%90%86%E5%8A%9F%E8%83%BD%E4%BB%8B%E7%BB%8D)
+- [WebRTC mcu语音聊天室](https://github.com/xia-chu/zlmediakit-pro/wiki/WebRTC-mcu%E8%AF%AD%E9%9F%B3%E8%81%8A%E5%A4%A9%E5%AE%A4)
