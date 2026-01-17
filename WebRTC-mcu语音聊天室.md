@@ -36,7 +36,7 @@
 # 四、新增http api
 ## 1、获取所用房间列表
   - 接口路径: `/index/api/getVoiceRoomList`
-  - 范例：[http://127.0.0.1/index/api/getVoiceRoomList](http://127.0.0.1/index/api/getVoiceRoomList)
+  - 范例：[http://127.0.0.1/index/api/getVoiceRoomList?secret=xxxx](http://127.0.0.1/index/api/getVoiceRoomList?secret=xxxx)
   - 参数：
 
     |  参数  | 是否必选 |                             释意                             |
@@ -58,6 +58,38 @@
          }
      ]
  }
+```
+
+## 2、获取房间用户列表
+  - 接口路径: `/index/api/getRoomUsers`
+  - 范例：[http://127.0.0.1/index/api/getRoomUsers?secret=xxxx&vhost=`__defaultVhost__`&room=room_0](http://127.0.0.1/index/api/getRoomUsers?secret=xxxx&vhost=__defaultVhost__&room=room_0)
+  - 参数：
+
+    |  参数  | 是否必选 |                             释意                             |
+    | :----: | :------: | :----------------------------------------------------------: |
+    | secret |    Y     | api操作密钥(配置文件配置) |
+    | vhost |    Y     | 虚拟主机，一般为__defaultVhost__ |
+    | room |    Y     | 语音聊天室房间id |
+
+
+  - 响应：
+
+```json
+{
+    "code": 0,
+    "data": [
+        {
+            "delay_ms": 0, # 该用户混音延时
+            "energy": 9091530,  # 该用户说话音量大小
+            "name": "live/7tedoJWXOb" # 该用户app和id
+        },
+        {
+            "delay_ms": 0,
+            "energy": 6016679,
+            "name": "live/VFPw34vdeY"
+        }
+    ]
+}
 ```
 
 # 五、配置文件需要修改项
