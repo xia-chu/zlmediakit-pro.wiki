@@ -1,5 +1,5 @@
 # 一、简介
-该功能通过服务端对聊天室多人语音混音解决超大规模sfu聊天室客户端性能、网络瓶颈问题。zlm在服务端集成了音频编解码、NS背景噪音消除、VAD音量大小检测、混音、分发等一系列逻辑。
+该功能通过服务端对聊天室多人语音混音解决超大规模sfu聊天室客户端性能、网络瓶颈问题。zlm在服务端集成了音频编解码、NS背景噪音消除、VAD音量大小检测、混音、分发等一系列逻辑，mcu语音聊天室支持100+级别webrtc连麦，万人级别语音旁听超大规模音视频会议
 
 # 二、体验方式
 - 在[issue](https://github.com/xia-chu/zlmediakit-pro/issues/3)下载指定平台二进制包，启动zlm pro。
@@ -34,7 +34,8 @@
 ```
 
 # 四、新增http api
-## 1、获取所用房间列表`/index/api/getVoiceRoomList`
+## 1、获取所用房间列表
+  - 接口路径: `/index/api/getVoiceRoomList`
   - 范例：[http://127.0.0.1/index/api/getVoiceRoomList](http://127.0.0.1/index/api/getVoiceRoomList)
   - 参数：
 
