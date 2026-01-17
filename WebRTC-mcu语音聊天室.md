@@ -33,6 +33,32 @@
 }
 ```
 
+# 新增http api
+## 1、获取所用房间列表`/index/api/getVoiceRoomList`
+  - 范例：[http://127.0.0.1/index/api/getVoiceRoomList](http://127.0.0.1/index/api/getVoiceRoomList)
+  - 参数：
+
+    |  参数  | 是否必选 |                             释意                             |
+    | :----: | :------: | :----------------------------------------------------------: |
+    | secret |    Y     | api操作密钥(配置文件配置) |
+
+  - 响应：
+
+```json
+ {
+     "code": 0,
+     "data": [
+         {
+             "rooms": [  # 该虚拟主机下所有房间列表
+                 "room_0",
+                 "room_1"
+             ],
+             "vhost": "__defaultVhost__" # 虚拟主机
+         }
+     ]
+ }
+```
+
 # 配置文件需要修改项
 ```ini
 [rtc]
