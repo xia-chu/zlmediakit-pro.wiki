@@ -1,3 +1,5 @@
+简体中文 | [English](https://github.com/xia-chu/zlmediakit-pro/wiki/AI-Inference-HTTP-API_en)
+
 # 一、前言
 
 兼容开源版本所有接口，开源已有接口详情请参考：[wiki](https://github.com/zlmediakit/ZLMediaKit/wiki/MediaServer%E6%94%AF%E6%8C%81%E7%9A%84HTTP-API)；后续专业版新增接口都遵循开源接口一致之规范，接口都支持POST、GET方式，传参支持url参数、body(muilt form/json)、header方式；接口返回body采用json格式。

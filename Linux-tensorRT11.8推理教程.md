@@ -1,3 +1,5 @@
+简体中文 | [English](https://github.com/xia-chu/zlmediakit-pro/wiki/Linux-tensorRT11.8-Inference-Tutorial_en)
+
 # 一、准备工作
 - 安装docker、NVIDIA驱动，这个不展开，用户自己解决。
 - 安装NVIDIA Container Toolkit：

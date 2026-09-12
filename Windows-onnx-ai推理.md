@@ -1,3 +1,5 @@
+简体中文 | [English](https://github.com/xia-chu/zlmediakit-pro/wiki/Windows-onnx-ai-inference_en)
+
 ## 下载Windows onnx版本程序
 - 1、浏览器打开tags列表[网页](https://github.com/xia-chu/zlmediakit-pro/tags)
 - 2、找到windows onnx版本程序并点击：

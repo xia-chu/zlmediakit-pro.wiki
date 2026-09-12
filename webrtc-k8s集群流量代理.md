@@ -1,3 +1,5 @@
+简体中文 | [English](https://github.com/xia-chu/zlmediakit-pro/wiki/webrtc-k8s-cluster-traffic-proxy_en)
+
 ## 功能介绍
 - 支持rtc流量代理，解决k8s部署zlmediakit webrtc服务时，http信令交互与rtc流量打不到同一个pod实例的问题。
 

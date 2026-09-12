@@ -1,3 +1,5 @@
+简体中文 | [English](https://github.com/xia-chu/zlmediakit-pro/wiki/AI-Inference-Introduction_en)
+
 ## 功能介绍
 - 支持yolo推理插件，支持人员、车辆等目标AI识别，支持目标跟踪，支持多边形布防，支持ocr，支持c++/python插件快速混合开发。
 - 支持tensorRT 全cuda加速推理。
