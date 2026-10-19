@@ -27,6 +27,14 @@ The JT1078 stream app is fixed to `rtp`, and the stream id is `phone_number + "_
 The `startSendRtp` family of APIs supports converting streams of other protocols into JT1078 for egress. The usage is essentially the same as for GB28181, except that the SSRC **must** follow the JT1078 stream-id format (`phone_number + "_" + channel_id`):
 <img width="800" height="200" alt="image" src="https://github.com/user-attachments/assets/c773d36f-c328-43f5-a5e4-c8bc58f0e282" />
 
+### Sending JT1078 over HTTP Chunked (startSendRtpChunked)
+The `startSendRtpChunked` API actively replies the JT1078 stream to the requester as an HTTP chunked response, so `dst_url`/`dst_port` are not required. Its parameters are basically the same as `startSendRtp`:
+
+- Required: `vhost`, `app`, `stream`, `ssrc` (JT1078 stream-id format, e.g. `12345678901_1`).
+- Optional: `type` (0: ES, 1: PS, 2: TS, default 1), `pt` (default 96), `only_audio`, `ssrc_multi_send`, `from_mp4`.
+- The response uses `Transfer-Encoding: chunked`, and each chunk payload is one complete JT1078 packet. Sending stops automatically when the client disconnects, or can be stopped via `stopSendRtp`.
+- Example: `http://127.0.0.1/index/api/startSendRtpChunked?secret=xxx&vhost=__defaultVhost__&app=live&stream=test&ssrc=12345678901_1`
+
 ## JT1078 Voice Intercom
 Please refer to [Voice Intercom](https://github.com/xia-chu/zlmediakit-pro/wiki/JT1078-GB28181-Voice-Intercom_en).
 
