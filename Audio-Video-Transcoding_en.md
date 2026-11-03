@@ -13,18 +13,18 @@ zlmediakit pro supports FFmpeg-based transcoding. On top of the already powerful
 - 7. Filter support, including OSD text overlays and logo watermarks.
 - 8. Full-GPU hardware encode/decode and filtering, avoiding frequent VRAM-to-RAM copies.
 
-<img src="https://upload-images.jianshu.io/upload_images/8409177-05174aef527943e5.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/200" alt="diagram" style="zoom:50%;" />
+<img src="https://github.com/user-attachments/assets/78840cdb-91df-4b9d-87d9-2981bccf9907?imageMogr2/auto-orient/strip%7CimageView2/2/w/200" alt="diagram" style="zoom:50%;" />
 
 # 2. Transcoding Architecture
 
 - Video transcoding pipeline
 
-<img src="https://upload-images.jianshu.io/upload_images/8409177-c5e3cfc6ba45ae48.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="diagram" style="zoom:50%;" />
+<img src="https://github.com/user-attachments/assets/040017ea-3191-4b33-98a0-e0a195883b11?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="diagram" style="zoom:50%;" />
 
 
 - Audio transcoding pipeline
 
-<img src="https://upload-images.jianshu.io/upload_images/8409177-c50aedc47037188c.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="diagram" style="zoom: 67%;" />
+<img src="https://github.com/user-attachments/assets/4df3b15f-62e3-47f4-b330-9231535c3c0b?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="diagram" style="zoom: 67%;" />
 
 # 3. Usage
 
